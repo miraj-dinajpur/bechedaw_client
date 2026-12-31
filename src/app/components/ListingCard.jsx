@@ -24,7 +24,7 @@ export default function ListingCard({ item }) {
     } catch (err) { toast.error(err.message); }
   };
   return (
-    <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="card-soft rounded-3xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 overflow-hidden flex flex-col h-full shadow-sm">
+    <motion.article initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="card-soft rounded-3xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 overflow-hidden flex flex-col h-full shadow-sm">
       <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
         <Link href={`/listings/${item._id}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

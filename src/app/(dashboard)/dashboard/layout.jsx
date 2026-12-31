@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "@/app/lib/auth-client";
 import { api } from "@/app/lib/api";
 import { badgeCls, Spinner } from "@/app/components/ui/controls";
@@ -44,6 +44,15 @@ export default function DashboardLayout({ children }) {
   const { data: session, isPending } = useSession();
   const user = session?.user;
   const pathname = usePathname();
+  const router = useRouter();
+  const [timedOut, setTimedOut] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setTimedOut(true), 7000);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (timedOut && !user) router.replace("/login");
+  }, [timedOut, user]); // eslint-disable-line
   const [me, setMe] = useState(null);
   const [notifs, setNotifs] = useState([]);
   const [showNotifs, setShowNotifs] = useState(false);
@@ -56,7 +65,7 @@ export default function DashboardLayout({ children }) {
 
   useEffect(() => { setShowNotifs(false); }, [pathname]);
 
-  if (isPending || !user) return <Spinner label="Loading your dashboard…" />;
+  if (!user) return <Spinner label={timedOut ? "Session expired — redirecting to login…" : "Loading your dashboard…"} />;
   const role = me?.role || user.role;
   const nav = NAV[role] || NAV.user;
   const unread = notifs.filter((n) => !n.isRead).length;

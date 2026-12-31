@@ -31,7 +31,7 @@ export default function Navbar() {
   useEffect(() => { setOpen(false); setDrop(false); }, [pathname]);
   const links = [["Home", "/"], ["Browse Listings", "/browse"], ["Categories", "/categories"], ["About Us", "/about"], ["Contact", "/contact"]];
   const submitSearch = (e) => { e.preventDefault(); router.push(q.trim() ? `/browse?search=${encodeURIComponent(q.trim())}` : "/browse"); setOpen(false); };
-  const logout = async () => { clearJwt(); await signOut(); toast.success("Logged out"); router.push("/login"); };
+  const logout = async () => { clearJwt(); try { await signOut(); } catch {} window.location.href = "/login"; };
   return (
     <header className="sticky top-0 z-40 bg-paper/90 dark:bg-[#0b1020]/90 backdrop-blur border-b border-neutral-200 dark:border-white/10">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center gap-4">

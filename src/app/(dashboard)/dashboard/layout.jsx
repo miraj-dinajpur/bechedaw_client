@@ -51,7 +51,7 @@ export default function DashboardLayout({ children }) {
     return () => clearTimeout(t);
   }, []);
   useEffect(() => {
-    if (timedOut && !user) router.replace("/login");
+    if (timedOut && !user) window.location.replace("/login");
   }, [timedOut, user]); // eslint-disable-line
   const [me, setMe] = useState(null);
   const [notifs, setNotifs] = useState([]);

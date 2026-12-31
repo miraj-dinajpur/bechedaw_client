@@ -23,12 +23,14 @@ export default function ListingDetailsPage({ params }) {
   const [address, setAddress] = useState("");
   const [buying, setBuying] = useState(false);
   const [liked, setLiked] = useState(false);
+  const [related, setRelated] = useState([]);
 
   useEffect(() => {
     const load = async () => {
       try {
         const d = await api(`/api/listings/${id}`, { public: true });
         setItem(d.item); setSellerRating(d.sellerRating);
+        if (d.item?.categoryId) api(`/api/listings?categoryId=${d.item.categoryId}&limit=4`, { public: true }).then((r) => setRelated((r.items || []).filter((x) => String(x._id) !== String(d.item._id)).slice(0, 4))).catch(() => {});
         if (d.item?.sellerId) api(`/api/reviews/seller/${d.item.sellerId}`, { public: true }).then((r) => setSellerReviews(r.items || [])).catch(() => {});
         if (user) api("/api/users/me").then((m) => setLiked((m.user?.wishlist || []).map(String).includes(String(id)))).catch(() => {});
       } catch (e) { setError(e.message || "Listing not found"); }
@@ -172,6 +174,32 @@ export default function ListingDetailsPage({ params }) {
           </div>
         </div>
       </div>
+      {related.length > 0 && (
+        <section className="mt-12">
+          <h2 className="font-display text-2xl font-extrabold mb-5">More in {item.categoryName || "this category"}</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {related.map((r) => <RelatedMini key={r._id} item={r} />)}
+          </div>
+        </section>
+      )}
     </div>
+  );
+}
+
+function RelatedMini({ item }) {
+  return (
+    <Link href={`/listings/${item._id}`} className="card-soft rounded-3xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 overflow-hidden flex flex-col h-full shadow-sm">
+      <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={item.images?.[0] || ""} alt={item.title} referrerPolicy="no-referrer" loading="lazy" className="zoomable w-full h-full object-cover" />
+      </div>
+      <div className="p-4">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-bold text-sm line-clamp-2">{item.title}</h3>
+          <p className="font-display font-extrabold text-brand-dark dark:text-green-300 whitespace-nowrap">${Number(item.price).toLocaleString()}</p>
+        </div>
+        <p className="text-xs opacity-60 mt-1">{CONDITION_LABEL[item.condition] || item.condition} · {item.location}</p>
+      </div>
+    </Link>
   );
 }

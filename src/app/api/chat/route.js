@@ -85,6 +85,11 @@ WEBSITE CONTEXT:\n${WEBSITE_CONTEXT}\n\nREAL LISTINGS DATA (from the database, s
     // Graceful fallback (also used when no GEMINI_API_KEY is configured):
     // answer strictly from real database listings + static site context, never invented data.
     const q = lastUser.toLowerCase();
+    const isGreeting = /^(hi|hello|hey|hello there|hii+|assalamu alaikum|salam)[!.\s]*$/.test(q.trim()) || /\b(can you help|help me|what can you do|how can you help|who are you|what is this|your (name|function))\b/.test(q);
+    const hasShoppingIntent = /(iphone|phone|bike|car|table|chair|book|jacket|fridge|laptop|under|below|budget|buy|looking|need|want|show|price)/.test(q);
+    if (isGreeting && !hasShoppingIntent && !/(become a seller|payment|pay|review|ship|deliver|condition)/.test(q)) {
+      return NextResponse.json({ reply: "Of course! I'm the Bechedaw Assistant. I can:\n\n• Find real listings for you — try “used iPhone under $300 in Dhaka”\n• Show featured deals — tap “Show featured listings” below\n• Explain conditions (new / like-new / used / refurbished)\n• Answer questions about buying, selling, Stripe payments and reviews\n\nWhat are you looking for today?", source: apiKey ? "fallback" : "database", listings: [] });
+    }
     const faq =
       /(become a seller|sell on|start selling|sell.*bechedaw)/.test(q) ? "To sell on Bechedaw: 1) Register and choose Sell (or use Become a Seller from your buyer dashboard), 2) submit your business name, description and NID/document, 3) wait for admin approval — pending sellers can log in but cannot create listings yet, 4) once approved, create listings from Seller Dashboard -> Create Listing. Each listing is admin-approved before it goes public." :
       /(payment|pay|stripe|checkout)/.test(q) ? "Payments use Stripe Checkout: click Buy Now on a listing, confirm your shipping address, and pay on Stripe's secure page (test card 4242 4242 4242 4242). Our server verifies the payment with Stripe before your order is marked paid/confirmed, and the seller is notified to ship. If you cancel checkout, nothing is charged and the order stays pending/unpaid." :
@@ -95,8 +100,8 @@ WEBSITE CONTEXT:\n${WEBSITE_CONTEXT}\n\nREAL LISTINGS DATA (from the database, s
     let reply;
     if (matches.length) {
       reply = `I found ${matches.length} matching listing${matches.length > 1 ? "s" : ""} from the marketplace:\n\n` +
-        matches.map((m) => `• ${m.title} — ${m.price} (${m.condition}) in ${m.location} — ${m.link}`).join("\n") +
-        `\n\nOpen any link to see photos and buy securely with Stripe. Want a different budget or location? Tell me!`;
+        matches.map((m) => `• ${m.title} — ${m.price} (${m.condition}) in ${m.location}`).join("\n") +
+        `\n\nTap a listing card below to see photos and buy securely with Stripe. Want a different budget or location? Tell me!`;
     } else {
       reply = `I couldn't find an exact match in the marketplace right now, and I won't invent listings. Try fewer keywords on the Browse page, or tell me a category (Electronics, Furniture, Vehicles, Books, Fashion, Home Appliances) and your budget — I can also explain how buying, selling and payments work here.`;
     }

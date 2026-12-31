@@ -15,7 +15,7 @@ Plus the **Bechedaw Assistant** AI chat (Gemini, server-side).
 [![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
-**Live Site:** _TODO — add Vercel URL after deployment_ · **Server Repo:** _TODO after creating GitHub repo_
+**Live Site:** _TODO — add Vercel URL after deployment_ · **Server Repository:** [github.com/miraj-dinajpur/bechedaw_server](https://github.com/miraj-dinajpur/bechedaw_server)
 
 <img src="docs/screenshots/browse.jpg" alt="Bechedaw browse listings with filters" width="920">
 

@@ -66,7 +66,7 @@ export async function POST(request) {
         const ai = new GoogleGenAI({ apiKey });
         const conversation = messages.map((m) => `${m.role === "assistant" ? "Assistant" : "Visitor"}: ${m.content}`).join("\n\n");
         const result = await ai.interactions.create({
-          model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+          model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
           system_instruction: `You are the Bechedaw Assistant, the official shopping assistant of Bechedaw.com.
 Answer based ONLY on the website context and the REAL LISTINGS DATA below. Never invent listings, prices or availability.
 If a user describes a budget/location, recommend only from the listings data. Mention the listing link when recommending.

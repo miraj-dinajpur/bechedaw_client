@@ -10,12 +10,12 @@ Plus the **Bechedaw Assistant** AI chat (Gemini, server-side).
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![JavaScript](https://img.shields.io/badge/JavaScript-%23F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Better Auth](https://img.shields.io/badge/Better_Auth-14532D?style=for-the-badge)](https://www.better-auth.com)
+[![Better Auth](https://img.shields.io/badge/Better_Auth-312E81?style=for-the-badge)](https://www.better-auth.com)
 [![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com)
 [![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
-**Live Site:** _TODO — add Vercel URL after deployment_ · **Server Repository:** [github.com/miraj-dinajpur/bechedaw_server](https://github.com/miraj-dinajpur/bechedaw_server)
+**Live Site:** _Deployment in progress — Vercel URL will be added here_ · **Client Repository:** [github.com/miraj-dinajpur/bechedaw_client](https://github.com/miraj-dinajpur/bechedaw_client) · **Server Repository:** [github.com/miraj-dinajpur/bechedaw_server](https://github.com/miraj-dinajpur/bechedaw_server)
 
 <img src="docs/screenshots/browse.jpg" alt="Bechedaw browse listings with filters" width="920">
 
@@ -82,7 +82,7 @@ Framer Motion · Recharts · `@google/genai` (AI assistant)
 Needs the server running first (separate repo, port 8000), then:
 
 ```bash
-git clone <this-repo-url> && cd web
+git clone https://github.com/miraj-dinajpur/bechedaw_client.git && cd bechedaw_client
 cp .env.local.example .env.local   # fill values (table below)
 npm install
 npm run dev                        # http://localhost:3000
@@ -98,7 +98,6 @@ npm run dev                        # http://localhost:3000
 | `SERVER_URL` | Server-side URL used by the AI chat route to fetch real listings |
 | `MONGODB_URI` / `MONGODB_DB` | MongoDB for Better Auth (`bechedaw`) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth (optional) |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key |
 | `GEMINI_API_KEY` / `GEMINI_MODEL` | AI assistant (optional — fallback answers from DB without it) |
 
 ---
@@ -109,8 +108,8 @@ npm run dev                        # http://localhost:3000
 src/
 ├── proxy.js                 # Route protection (session + role redirect)
 ├── app/
-│   ├── lib/                 # auth.js · auth-client.js · api.js · ai/website-context.js
-│   ├── components/          # Navbar · Footer · ListingCard · Chatbot · SellerApplicationForm · ui/
+│   ├── lib/                 # auth.js · auth-client.js · api.js · getTokenFromClient.js · server.js · ai/website-context.js
+│   ├── components/          # Navbar · Footer · ListingCard · OrderDetailsView · SellerApplicationForm · chatbot/ · seller/ · ui/
 │   ├── api/auth/[...all]/   # Better Auth handler
 │   ├── api/chat/route.js    # Bechedaw Assistant (Gemini, server-side only)
 │   ├── browse/ · listings/[id]/ · categories/ · about/ · contact/ · become-seller/

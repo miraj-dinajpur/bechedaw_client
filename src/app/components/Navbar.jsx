@@ -33,7 +33,7 @@ export default function Navbar() {
   const submitSearch = (e) => { e.preventDefault(); router.push(q.trim() ? `/browse?search=${encodeURIComponent(q.trim())}` : "/browse"); setOpen(false); };
   const logout = async () => { clearJwt(); await signOut(); toast.success("Logged out"); router.push("/login"); };
   return (
-    <header className="sticky top-0 z-40 bg-paper/90 dark:bg-[#0d1711]/90 backdrop-blur border-b border-neutral-200 dark:border-white/10">
+    <header className="sticky top-0 z-40 bg-paper/90 dark:bg-[#0b1020]/90 backdrop-blur border-b border-neutral-200 dark:border-white/10">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center gap-4">
         <Logo />
         <nav className="hidden lg:flex items-center gap-1 ml-2">
@@ -57,11 +57,11 @@ export default function Navbar() {
                 <ChevronDown size={15} className="opacity-60" />
               </button>
               {drop && (
-                <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#16241b] border border-neutral-200 dark:border-white/10 shadow-xl p-2 text-sm z-50">
+                <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#1a1433] border border-neutral-200 dark:border-white/10 shadow-xl p-2 text-sm z-50">
                   <div className="px-3 py-2 border-b border-neutral-100 dark:border-white/10 mb-1">
                     <p className="font-bold truncate">{user.name}</p>
                     <p className="text-xs opacity-60 truncate">{user.email}</p>
-                    <span className="inline-block mt-1 text-[10px] font-bold uppercase tracking-wide bg-brand/10 text-brand-dark dark:text-green-300 px-2 py-0.5 rounded-full">{user.role}{user.role === "seller" ? ` · ${user.sellerStatus}` : ""}</span>
+                    <span className="inline-block mt-1 text-[10px] font-bold uppercase tracking-wide bg-brand/10 text-brand-dark dark:text-indigo-300 px-2 py-0.5 rounded-full">{user.role}{user.role === "seller" ? ` · ${user.sellerStatus}` : ""}</span>
                   </div>
                   <Link href={dashFor(user.role)} className="flex gap-2 items-center px-3 py-2 rounded-lg hover:bg-brand/10"><LayoutDashboard size={16} /> Dashboard</Link>
                   {user.role === "seller" && <Link href="/dashboard/seller/listings" className="flex gap-2 items-center px-3 py-2 rounded-lg hover:bg-brand/10"><Package size={16} /> My Listings</Link>}
@@ -76,7 +76,7 @@ export default function Navbar() {
         </div>
       </div>
       {open && (
-        <div className="lg:hidden border-t border-neutral-200 dark:border-white/10 px-4 py-3 space-y-1 bg-paper dark:bg-[#0d1711]">
+        <div className="lg:hidden border-t border-neutral-200 dark:border-white/10 px-4 py-3 space-y-1 bg-paper dark:bg-[#0b1020]">
           <form onSubmit={submitSearch} className="relative mb-2 md:hidden">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products…" className="w-full rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-white/5 pl-9 pr-4 py-2 text-sm" />

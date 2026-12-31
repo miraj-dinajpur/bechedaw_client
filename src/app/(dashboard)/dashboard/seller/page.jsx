@@ -33,7 +33,7 @@ export default function SellerOverview() {
                 <XAxis dataKey="month" fontSize={12} />
                 <YAxis fontSize={12} />
                 <Tooltip />
-                <Bar dataKey="revenue" fill="#15803d" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="revenue" fill="#4f46e5" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

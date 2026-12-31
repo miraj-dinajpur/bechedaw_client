@@ -57,7 +57,7 @@ function Form() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-14">
-      <div className="bg-white dark:bg-[#12211a] rounded-3xl border border-neutral-200 dark:border-white/10 p-7 shadow-sm">
+      <div className="bg-white dark:bg-[#151029] rounded-3xl border border-neutral-200 dark:border-white/10 p-7 shadow-sm">
         <h1 className="font-display text-3xl font-extrabold">Create your account</h1>
         <p className="text-sm opacity-70 mt-1">Buy pre-owned treasures, or sell what you no longer need.</p>
         <form onSubmit={submit} className="mt-6 space-y-4">

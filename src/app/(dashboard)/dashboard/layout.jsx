@@ -92,7 +92,7 @@ export default function DashboardLayout({ children }) {
           {me?.image || user.image ? <img src={me?.image || user.image} alt="" referrerPolicy="no-referrer" className="w-11 h-11 rounded-full object-cover" /> : <span className="w-11 h-11 rounded-full bg-brand text-white flex items-center justify-center font-bold">{(user.name || "U")[0].toUpperCase()}</span>}
           <div className="min-w-0">
             <p className="font-bold text-sm truncate">{me?.name || user.name}</p>
-            <span className="text-[10px] font-extrabold uppercase tracking-wide bg-brand/10 text-brand-dark dark:text-green-300 px-2 py-0.5 rounded-full">{role}{role === "seller" ? ` · ${me?.sellerStatus || user.sellerStatus}` : ""}</span>
+            <span className="text-[10px] font-extrabold uppercase tracking-wide bg-brand/10 text-brand-dark dark:text-indigo-300 px-2 py-0.5 rounded-full">{role}{role === "seller" ? ` · ${me?.sellerStatus || user.sellerStatus}` : ""}</span>
           </div>
           <div className="relative ml-auto">
             <button onClick={() => { setShowNotifs(!showNotifs); if (!showNotifs) markRead(); }} className="w-9 h-9 rounded-full border border-neutral-200 dark:border-white/15 flex items-center justify-center hover:border-brand" aria-label="Notifications">
@@ -100,7 +100,7 @@ export default function DashboardLayout({ children }) {
               {unread > 0 && <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">{unread}</span>}
             </button>
             {showNotifs && (
-              <div className="absolute right-0 mt-2 w-80 max-w-[80vw] rounded-2xl bg-white dark:bg-[#16241b] border border-neutral-200 dark:border-white/10 shadow-xl p-3 z-50 text-left">
+              <div className="absolute right-0 mt-2 w-80 max-w-[80vw] rounded-2xl bg-white dark:bg-[#1a1433] border border-neutral-200 dark:border-white/10 shadow-xl p-3 z-50 text-left">
                 <p className="font-bold text-sm px-1 pb-2">Notifications</p>
                 {notifs.length ? notifs.slice(0, 8).map((n) => (
                   <div key={n._id} className="px-2 py-2 rounded-lg hover:bg-brand/5">

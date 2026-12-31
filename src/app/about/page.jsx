@@ -30,8 +30,8 @@ export default function AboutPage() {
         ))}
       </div>
       <div className="rounded-[2rem] bg-brand-dark text-white px-8 py-10 mt-10 flex flex-wrap items-center justify-between gap-5">
-        <div><h2 className="font-display text-2xl font-extrabold">Ready to declutter or discover?</h2><p className="text-green-100/80 text-sm mt-1">Join thousands of community members buying and selling responsibly.</p></div>
-        <Link href="/browse" className="inline-flex items-center gap-2 bg-accent text-green-950 font-extrabold px-6 py-3 rounded-2xl hover:brightness-110">Explore Listings <ArrowRight size={16} /></Link>
+        <div><h2 className="font-display text-2xl font-extrabold">Ready to declutter or discover?</h2><p className="text-indigo-100/80 text-sm mt-1">Join thousands of community members buying and selling responsibly.</p></div>
+        <Link href="/browse" className="inline-flex items-center gap-2 bg-accent text-indigo-950 font-extrabold px-6 py-3 rounded-2xl hover:brightness-110">Explore Listings <ArrowRight size={16} /></Link>
       </div>
     </div>
   );

@@ -31,7 +31,7 @@ export default function ListingCard({ item }) {
           <img src={item.images?.[0] || ""} alt={item.title} referrerPolicy="no-referrer" className="zoomable w-full h-full object-cover" loading="lazy" />
         </Link>
         <span className="absolute top-3 left-3 bg-white/95 text-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">{CONDITION_LABEL[item.condition] || item.condition}</span>
-        {item.isFeatured && <span className="absolute bottom-3 left-3 bg-accent text-green-950 text-[11px] font-extrabold px-2.5 py-1 rounded-full">FEATURED</span>}
+        {item.isFeatured && <span className="absolute bottom-3 left-3 bg-accent text-indigo-950 text-[11px] font-extrabold px-2.5 py-1 rounded-full">FEATURED</span>}
         <button onClick={toggleWish} aria-label="Save to wishlist" className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition ${liked ? "bg-red-500 text-white" : "bg-white/95 text-neutral-600 hover:text-red-500"}`}>
           <Heart size={17} fill={liked ? "currentColor" : "none"} />
         </button>
@@ -39,11 +39,11 @@ export default function ListingCard({ item }) {
       <div className="p-4 flex flex-col flex-1">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-bold leading-snug line-clamp-2">{item.title}</h3>
-          <p className="font-display font-extrabold text-brand-dark dark:text-green-300 text-lg whitespace-nowrap">${Number(item.price).toLocaleString()}</p>
+          <p className="font-display font-extrabold text-brand-dark dark:text-indigo-300 text-lg whitespace-nowrap">${Number(item.price).toLocaleString()}</p>
         </div>
         <p className="text-sm opacity-65 mt-1 line-clamp-2">{item.description}</p>
         <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3 text-xs opacity-70">
-          <span className="inline-flex items-center gap-1 bg-brand/10 text-brand-dark dark:text-green-300 font-semibold px-2 py-0.5 rounded-full">{item.categoryName || "General"}</span>
+          <span className="inline-flex items-center gap-1 bg-brand/10 text-brand-dark dark:text-indigo-300 font-semibold px-2 py-0.5 rounded-full">{item.categoryName || "General"}</span>
           <span className="inline-flex items-center gap-1"><MapPin size={12} /> {item.location}</span>
           <span className="inline-flex items-center gap-1"><Eye size={12} /> {item.views || 0}</span>
         </div>

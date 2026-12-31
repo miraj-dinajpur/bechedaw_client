@@ -7,7 +7,7 @@ import ListingCard, { ListingSkeleton } from "@/app/components/ListingCard";
 import { ArrowRight, BadgeCheck, ShieldCheck, CreditCard, Star, Sparkles, UserPlus, ListPlus, Banknote, PackageCheck } from "lucide-react";
 import { EmptyState } from "@/app/components/ui/controls";
 
-const HERO_IMG = "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1400&auto=format&fit=crop";
+const HERO_IMG = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1400&auto=format&fit=crop";
 const fadeUp = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.5 } };
 
 export default function HomePage() {
@@ -56,11 +56,11 @@ export default function HomePage() {
       <section className="bg-brand-dark text-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 py-14 lg:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-            <span className="inline-flex items-center gap-1.5 bg-white/10 text-green-200 text-xs font-bold px-3 py-1.5 rounded-full"><BadgeCheck size={13} /> Verified community marketplace</span>
+            <span className="inline-flex items-center gap-1.5 bg-white/10 text-indigo-200 text-xs font-bold px-3 py-1.5 rounded-full"><BadgeCheck size={13} /> Verified community marketplace</span>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.05] mt-5">Good pre-owned goods deserve a second home.</h1>
-            <p className="text-green-100/85 mt-4 max-w-lg leading-relaxed">Bechedaw.com replaces chaotic social-media buy-and-sell groups with verified sellers, moderated listings, secure Stripe payments and real reviews — everything in one trusted place.</p>
+            <p className="text-indigo-100/80 mt-4 max-w-lg leading-relaxed">Bechedaw.com replaces chaotic social-media buy-and-sell groups with verified sellers, moderated listings, secure Stripe payments and real reviews — everything in one trusted place.</p>
             <div className="flex flex-wrap gap-3 mt-7">
-              <Link href="/signup?mode=sell" className="inline-flex items-center gap-2 bg-accent hover:brightness-110 text-green-950 font-extrabold px-6 py-3.5 rounded-2xl">Start Selling <ArrowRight size={17} /></Link>
+              <Link href="/signup?mode=sell" className="inline-flex items-center gap-2 bg-accent hover:brightness-110 text-indigo-950 font-extrabold px-6 py-3.5 rounded-2xl">Start Selling <ArrowRight size={17} /></Link>
               <Link href="/browse" className="inline-flex items-center gap-2 border border-white/40 hover:bg-white/10 font-bold px-6 py-3.5 rounded-2xl">Explore Listings</Link>
             </div>
             <div className="flex gap-8 mt-10 text-sm">
@@ -72,7 +72,7 @@ export default function HomePage() {
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={HERO_IMG} alt="Neighbourhood marketplace" className="rounded-[2rem] w-full h-[380px] object-cover shadow-2xl" />
-            <div className="absolute -bottom-4 left-4 bg-white text-green-950 rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3">
+            <div className="absolute -bottom-4 left-4 bg-white text-indigo-950 rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3">
               <span className="w-10 h-10 rounded-full bg-brand/15 text-brand flex items-center justify-center"><ShieldCheck /></span>
               <div><p className="font-extrabold text-sm leading-tight">Every payment verified</p><p className="text-xs opacity-60">on our server, before shipping</p></div>
             </div>
@@ -139,7 +139,7 @@ export default function HomePage() {
             <motion.div key={b.title} {...fadeUp} transition={{ duration: 0.4, delay: i * 0.06 }} className="rounded-3xl bg-brand-dark text-white p-5">
               <b.icon className="text-accent" size={24} />
               <h3 className="font-bold mt-3">{b.title}</h3>
-              <p className="text-sm text-green-100/75 mt-1 leading-relaxed">{b.text}</p>
+              <p className="text-sm text-indigo-100/75 mt-1 leading-relaxed">{b.text}</p>
             </motion.div>
           ))}
         </div>
@@ -164,10 +164,10 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="max-w-7xl mx-auto px-4 pb-6">
-        <motion.div {...fadeUp} className="rounded-[2rem] bg-accent text-green-950 px-8 py-12 text-center">
+        <motion.div {...fadeUp} className="rounded-[2rem] bg-accent text-indigo-950 px-8 py-12 text-center">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold">That thing in your cupboard could be someone&apos;s treasure.</h2>
           <p className="mt-3 opacity-75 max-w-xl mx-auto">Register as a seller, get approved by our team, and list your first item today — free of charge.</p>
-          <Link href="/signup?mode=sell" className="inline-flex items-center gap-2 mt-6 bg-green-950 text-white font-extrabold px-7 py-3.5 rounded-2xl hover:bg-green-900">Sell on Bechedaw <ArrowRight size={17} /></Link>
+          <Link href="/signup?mode=sell" className="inline-flex items-center gap-2 mt-6 bg-indigo-950 text-white font-extrabold px-7 py-3.5 rounded-2xl hover:bg-indigo-900">Sell on Bechedaw <ArrowRight size={17} /></Link>
         </motion.div>
       </section>
     </div>

@@ -18,7 +18,7 @@ export function OrderTimeline({ status }) {
         <div key={s} className="flex items-center flex-1 last:flex-none">
           <div className="flex flex-col items-center">
             <span className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-extrabold ${i <= idx ? "bg-brand text-white" : "bg-neutral-200 dark:bg-white/10 text-neutral-500"}`}>{i + 1}</span>
-            <span className={`text-[10px] font-bold mt-1 capitalize ${i <= idx ? "text-brand-dark dark:text-green-300" : "opacity-50"}`}>{s}</span>
+            <span className={`text-[10px] font-bold mt-1 capitalize ${i <= idx ? "text-brand-dark dark:text-indigo-300" : "opacity-50"}`}>{s}</span>
           </div>
           {i < STEPS.length - 1 && <span className={`h-1 flex-1 mx-1.5 mb-4 rounded ${i < idx ? "bg-brand" : "bg-neutral-200 dark:bg-white/10"}`} />}
         </div>
@@ -83,7 +83,7 @@ export default function OrderDetailsView({ orderId, backHref, backLabel }) {
   const printReceipt = () => {
     const w = window.open("", "_blank");
     if (!w) return toast.error("Popup blocked — allow popups for the receipt");
-    w.document.write(`<html><head><title>Receipt</title><style>body{font-family:Arial;padding:40px;color:#14231b}h1{color:#14532d}.row{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0}</style></head><body>
+    w.document.write(`<html><head><title>Receipt</title><style>body{font-family:Arial;padding:40px;color:#14231b}h1{color:#312e81}.row{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0}</style></head><body>
       <h1>Bechedaw.com — Payment Receipt</h1>
       <div class="row"><span>Order ID</span><b>${order._id}</b></div>
       <div class="row"><span>Item</span><b>${order.listingTitle}</b></div>
@@ -120,7 +120,7 @@ export default function OrderDetailsView({ orderId, backHref, backLabel }) {
             <p className="font-bold">{order.listingTitle}</p>
             <Link href={`/listings/${order.listingId}`} className="text-xs font-bold text-brand hover:underline">View listing</Link>
           </div>
-          <p className="ml-auto font-display text-2xl font-extrabold text-brand-dark dark:text-green-300">${Number(order.amount).toLocaleString()}</p>
+          <p className="ml-auto font-display text-2xl font-extrabold text-brand-dark dark:text-indigo-300">${Number(order.amount).toLocaleString()}</p>
         </div>
 
         <dl className="grid sm:grid-cols-2 gap-3 mt-6 text-sm">

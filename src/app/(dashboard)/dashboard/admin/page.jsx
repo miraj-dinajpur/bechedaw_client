@@ -33,7 +33,7 @@ export default function AdminOverview() {
           <h2 className="font-display font-extrabold text-lg mb-4">Monthly orders &amp; listings</h2>
           {chart.length ? (
             <div className="h-64"><ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chart}><CartesianGrid strokeDasharray="3 3" opacity={0.25} /><XAxis dataKey="month" fontSize={12} /><YAxis fontSize={12} /><Tooltip /><Legend /><Bar dataKey="orders" fill="#15803d" radius={[6, 6, 0, 0]} /><Bar dataKey="listings" fill="#f59e0b" radius={[6, 6, 0, 0]} /></BarChart>
+              <BarChart data={chart}><CartesianGrid strokeDasharray="3 3" opacity={0.25} /><XAxis dataKey="month" fontSize={12} /><YAxis fontSize={12} /><Tooltip /><Legend /><Bar dataKey="orders" fill="#4f46e5" radius={[6, 6, 0, 0]} /><Bar dataKey="listings" fill="#f59e0b" radius={[6, 6, 0, 0]} /></BarChart>
             </ResponsiveContainer></div>
           ) : <p className="text-sm opacity-55 py-10 text-center">Trends will appear as activity grows.</p>}
         </div>
@@ -41,7 +41,7 @@ export default function AdminOverview() {
           <h2 className="font-display font-extrabold text-lg mb-4">Monthly revenue ($)</h2>
           {revChart.length ? (
             <div className="h-64"><ResponsiveContainer width="100%" height="100%">
-              <BarChart data={revChart}><CartesianGrid strokeDasharray="3 3" opacity={0.25} /><XAxis dataKey="month" fontSize={12} /><YAxis fontSize={12} /><Tooltip /><Bar dataKey="revenue" fill="#14532d" radius={[6, 6, 0, 0]} /></BarChart>
+              <BarChart data={revChart}><CartesianGrid strokeDasharray="3 3" opacity={0.25} /><XAxis dataKey="month" fontSize={12} /><YAxis fontSize={12} /><Tooltip /><Bar dataKey="revenue" fill="#312e81" radius={[6, 6, 0, 0]} /></BarChart>
             </ResponsiveContainer></div>
           ) : <p className="text-sm opacity-55 py-10 text-center">Revenue trends will appear after the first paid order.</p>}
         </div>
@@ -63,7 +63,7 @@ export default function AdminOverview() {
               <span className="font-bold flex-1">{m._id}</span><span className="opacity-60">{m.n} application{m.n !== 1 ? "s" : ""}</span>
             </div>
           )) : <p className="text-sm opacity-55 py-4">No applications yet.</p>}
-          <p className="text-sm mt-3 font-semibold text-brand-dark dark:text-green-300">{s.pendingSellers} application(s) awaiting review — check Manage Sellers.</p>
+          <p className="text-sm mt-3 font-semibold text-brand-dark dark:text-indigo-300">{s.pendingSellers} application(s) awaiting review — check Manage Sellers.</p>
         </div>
       </div>
     </div>

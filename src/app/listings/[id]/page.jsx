@@ -131,9 +131,9 @@ export default function ListingDetailsPage({ params }) {
 
         <div className="lg:col-span-2">
           <div className="rounded-3xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 p-6 shadow-sm lg:sticky lg:top-24">
-            <div className="flex gap-2 flex-wrap"><span className={badgeCls(item.status)}>{item.status}</span>{item.isFeatured && <span className="bg-accent text-green-950 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase">Featured</span>}</div>
+            <div className="flex gap-2 flex-wrap"><span className={badgeCls(item.status)}>{item.status}</span>{item.isFeatured && <span className="bg-accent text-indigo-950 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase">Featured</span>}</div>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold mt-3 leading-tight">{item.title}</h1>
-            <p className="font-display text-4xl font-extrabold text-brand-dark dark:text-green-300 mt-2">${Number(item.price).toLocaleString()}</p>
+            <p className="font-display text-4xl font-extrabold text-brand-dark dark:text-indigo-300 mt-2">${Number(item.price).toLocaleString()}</p>
             <p className="flex items-center gap-1.5 text-sm opacity-70 mt-2"><MapPin size={15} /> {item.location} · <Eye size={14} /> {item.views || 0} views</p>
 
             <div className="flex items-center gap-3 mt-5 rounded-2xl bg-cream dark:bg-white/5 p-3.5">
@@ -196,7 +196,7 @@ function RelatedMini({ item }) {
       <div className="p-4">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-bold text-sm line-clamp-2">{item.title}</h3>
-          <p className="font-display font-extrabold text-brand-dark dark:text-green-300 whitespace-nowrap">${Number(item.price).toLocaleString()}</p>
+          <p className="font-display font-extrabold text-brand-dark dark:text-indigo-300 whitespace-nowrap">${Number(item.price).toLocaleString()}</p>
         </div>
         <p className="text-xs opacity-60 mt-1">{CONDITION_LABEL[item.condition] || item.condition} · {item.location}</p>
       </div>

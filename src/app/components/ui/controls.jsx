@@ -5,12 +5,12 @@ export const btnGhost = "border border-neutral-300 hover:border-brand hover:text
 export const btnDanger = "bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2 rounded-xl text-sm disabled:opacity-50 inline-flex items-center justify-center gap-2";
 export const badgeCls = (s) => ({
   pending: "bg-accent/20 text-amber-800 dark:text-amber-300",
-  approved: "bg-brand/15 text-brand-dark dark:text-green-300",
-  active: "bg-brand/15 text-brand-dark dark:text-green-300",
-  confirmed: "bg-brand/15 text-brand-dark dark:text-green-300",
+  approved: "bg-brand/15 text-brand-dark dark:text-indigo-300",
+  active: "bg-brand/15 text-brand-dark dark:text-indigo-300",
+  confirmed: "bg-brand/15 text-brand-dark dark:text-indigo-300",
   shipped: "bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300",
   delivered: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
-  paid: "bg-brand/15 text-brand-dark dark:text-green-300",
+  paid: "bg-brand/15 text-brand-dark dark:text-indigo-300",
   rejected: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
   cancelled: "bg-neutral-200 text-neutral-600 dark:bg-white/10 dark:text-neutral-300",
   failed: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",

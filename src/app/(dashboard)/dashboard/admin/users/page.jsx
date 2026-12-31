@@ -45,12 +45,12 @@ export default function AdminUsersPage() {
             <tbody>
               {items.map((u) => (
                 <tr key={u._id} className="border-b border-neutral-100 dark:border-white/5 last:border-0">
-                  <td className="px-5 py-3"><div className="flex items-center gap-3">{u.image ? <img src={u.image} alt="" referrerPolicy="no-referrer" className="w-9 h-9 rounded-full object-cover" /> : <span className="w-9 h-9 rounded-full bg-brand/15 text-brand-dark dark:text-green-300 flex items-center justify-center font-bold">{u.name?.[0]?.toUpperCase()}</span>}<div><p className="font-bold">{u.name}</p><p className="text-xs opacity-55">{u.email}</p></div></div></td>
+                  <td className="px-5 py-3"><div className="flex items-center gap-3">{u.image ? <img src={u.image} alt="" referrerPolicy="no-referrer" className="w-9 h-9 rounded-full object-cover" /> : <span className="w-9 h-9 rounded-full bg-brand/15 text-brand-dark dark:text-indigo-300 flex items-center justify-center font-bold">{u.name?.[0]?.toUpperCase()}</span>}<div><p className="font-bold">{u.name}</p><p className="text-xs opacity-55">{u.email}</p></div></div></td>
                   <td className="px-3 py-3 capitalize font-semibold">{u.role}{u.role === "seller" ? ` · ${u.sellerStatus}` : ""}</td>
                   <td className="px-3 py-3">{u.isBanned ? <span className="text-red-600 font-bold">Banned</span> : <span className="text-brand font-bold">Active</span>}</td>
                   <td className="px-3 py-3 opacity-65">{u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "—"}</td>
                   <td className="px-5 py-3"><div className="flex gap-1.5 justify-end">
-                    {u.role === "user" && <button onClick={() => promote(u)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand/10 text-brand-dark dark:text-green-300 font-bold text-xs hover:bg-brand/20"><Store size={13} /> Promote to Seller</button>}
+                    {u.role === "user" && <button onClick={() => promote(u)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand/10 text-brand-dark dark:text-indigo-300 font-bold text-xs hover:bg-brand/20"><Store size={13} /> Promote to Seller</button>}
                     <button onClick={() => banToggle(u)} className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-bold text-xs ${u.isBanned ? "bg-brand text-white" : "bg-red-50 dark:bg-red-900/30 text-red-600"}`}>{u.isBanned ? <><CheckCircle2 size={13} /> Unban</> : <><Ban size={13} /> Ban</>}</button>
                   </div></td>
                 </tr>

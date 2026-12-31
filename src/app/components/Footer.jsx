@@ -5,10 +5,10 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { toast } from "sonner";
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-brand-dark text-green-50">
+    <footer className="mt-20 bg-brand-dark text-indigo-50">
       <div className="max-w-7xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-4">
         <div>
-          <div className="[&_*]:!text-green-50"><Logo /></div>
+          <div className="[&_*]:!text-indigo-50"><Logo /></div>
           <p className="text-sm opacity-75 mt-4 leading-relaxed">The trusted community marketplace for pre-owned goods. Verified sellers, moderated listings and secure payments — declutter your home, help your neighbours.</p>
           <div className="flex gap-3 mt-5">
             <a href="#" aria-label="X" className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center font-extrabold text-sm">𝕏</a>
@@ -47,8 +47,8 @@ export default function Footer() {
           <h4 className="font-bold mb-3">Newsletter</h4>
           <p className="text-sm opacity-75 mb-3">Fresh listings in your area, every Friday. No spam.</p>
           <form onSubmit={(e) => { e.preventDefault(); toast.success("Subscribed! Fresh listings every Friday."); e.target.reset(); }} className="flex gap-2">
-            <input type="email" placeholder="Your email" className="flex-1 min-w-0 rounded-xl px-3 py-2.5 text-sm text-green-950 bg-white" />
-            <button className="px-4 py-2.5 rounded-xl bg-accent text-green-950 font-bold text-sm hover:brightness-110">Join</button>
+            <input type="email" placeholder="Your email" className="flex-1 min-w-0 rounded-xl px-3 py-2.5 text-sm text-indigo-950 bg-white" />
+            <button className="px-4 py-2.5 rounded-xl bg-accent text-indigo-950 font-bold text-sm hover:brightness-110">Join</button>
           </form>
         </div>
       </div>

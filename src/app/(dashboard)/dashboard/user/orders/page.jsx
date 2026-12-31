@@ -34,7 +34,7 @@ export default function MyOrdersPage() {
                   <p className="font-bold truncate">{o.listingTitle}</p>
                   <p className="text-xs opacity-55">Order #{String(o._id).slice(-8).toUpperCase()} · {new Date(o.createdAt).toLocaleDateString()} · Seller: {o.seller?.businessName || o.seller?.name}</p>
                 </div>
-                <p className="ml-auto font-display font-extrabold text-xl text-brand-dark dark:text-green-300">${Number(o.amount).toLocaleString()}</p>
+                <p className="ml-auto font-display font-extrabold text-xl text-brand-dark dark:text-indigo-300">${Number(o.amount).toLocaleString()}</p>
               </div>
               <div className="max-w-md mt-3"><OrderTimeline status={o.status} /></div>
               <div className="flex flex-wrap items-center gap-2 mt-3">
